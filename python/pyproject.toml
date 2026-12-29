@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "e-fixed"
-version = "0.1.0"
+version = "0.1.1"
 description = "Anytime-valid e-processes in integer fixed point: a betting martingale in Q16 log2 units with tables rounded down, so Ville's inequality still holds. No floats in the update. Rust core, Python wheel."
 readme = "README.md"
 requires-python = ">=3.9"
