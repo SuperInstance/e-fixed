@@ -1,0 +1,27 @@
+[package]
+name = "e-fixed"
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Anytime-valid e-processes in integer fixed point: a betting martingale kept in Q16 log2 units with tables rounded down, so the integer process is dominated by the true one and Ville's inequality still holds. No floats, no division, no allocation: runs on a microcontroller."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/e-fixed"
+documentation = "https://docs.rs/e-fixed"
+keywords = ["e-value", "anytime-valid", "fixed-point", "no-std", "martingale"]
+categories = ["no-std", "no-std::no-alloc", "mathematics", "embedded"]
+include = ["src/**", "examples/**", "tests/**", "README.md", "SPEC.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = []
+# implements std::error::Error
+std = ["honest-core/std"]
+
+[dependencies]
+honest-core = "0.1.1"
+
+[profile.test]
+opt-level = 2
+
+[package.metadata.docs.rs]
+all-features = true

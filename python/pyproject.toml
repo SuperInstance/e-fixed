@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "e-fixed"
+version = "0.1.0"
+description = "Anytime-valid e-processes in integer fixed point: a betting martingale in Q16 log2 units with tables rounded down, so Ville's inequality still holds. No floats in the update. Rust core, Python wheel."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+license = { text = "MIT" }
+authors = [{ name = "SuperInstance (Casey DiGennaro)" }]
+keywords = ["e-value", "anytime-valid", "sequential-testing", "fixed-point", "martingale"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/SuperInstance/e-fixed"
+Repository = "https://github.com/SuperInstance/e-fixed"
+
+[tool.maturin]
+module-name = "e_fixed"
+features = ["pyo3/extension-module"]
