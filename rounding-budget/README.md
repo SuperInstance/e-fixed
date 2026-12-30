@@ -92,14 +92,18 @@ Run: `./run.sh` (builds release, runs the binary, runs `analyze.py`).
   policy** up to N = 10^9 (32 seeds) and N = 10^7 (256 seeds), across FP64
   control, FP32, Q16 table, FP8-E4M3 and NVFP4 accumulators. Measured type-I
   rates were <= 0.047 at 256 seeds (alpha = 0.05) and <= 0.031 at 32 seeds.
-- **Two failures appear, both from upward rounding:**
+- **Two failures appear, both from upward rounding** (N_critical = first step
+  where the cumulative crossing rate exceeds alpha = 0.05 with one-sided
+  binomial p < 0.01 over 256 seeds):
   - `log-nvfp4-up`: rounding the two log-increments up turns them into
     `(+0.6875, -0.6875)` — exactly zero absolute drift under the fair coin, i.e.
-    a symmetric random walk. Type-I = 1.0 (256/256); 13th seed crossed at step
-    13 (N_critical ~ 13); max excursion log2 = 55,847.
+    a symmetric random walk. Type-I reaches 1.0 (256/256 by N=10^7); at N=13
+    the rate is already 24/256 = 0.094 (p = 0.0025) → **N_critical = 13 steps**;
+    max excursion log2 = 55,847.
   - `prod-e4m3-up`: rounding the running product up every step inflates it;
-    type-I = 1.0 (256/256); 13th seed crossed by step 37 (wide), 32/32 by step
-    48378; wealth saturates at E4M3 max 448 (log2 8.807).
+    type-I reaches 1.0 (256/256 by N=10^7); at N=37 the rate is 23/256 = 0.090
+    (p = 0.0052) → **N_critical = 37 steps**; wealth saturates at E4M3 max 448
+    (log2 8.807).
 - **Borderline:** `log-e4m3-up` rounds win increment 0.585 -> 0.625, giving
   E[ratio] = 1.021 > 1 (not a valid e-process); measured type-I = 20/256 =
   0.078 (one-sided binomial p = 0.034, borderline) though its absolute drift
